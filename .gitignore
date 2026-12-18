@@ -8,5 +8,6 @@ generated/
 backend/seed-admin.js
 backend/seed-users.js
 *.sql
+!**/prisma/migrations/**/*.sql
 *.dump
 *.backup
