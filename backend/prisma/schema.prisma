@@ -1,0 +1,326 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model activity_log {
+  id         BigInt   @id @default(autoincrement())
+  user_name  String   @db.VarChar(100)
+  aksi       String   @db.VarChar(50)
+  modul      String?  @db.VarChar(30)
+  detail     String
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([created_at], map: "idx_activity_log_created_at")
+}
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model gardu {
+  id                   BigInt                 @id @default(autoincrement())
+  kode_gardu           String                 @unique @db.VarChar(50)
+  nama_gardu           String?                @db.VarChar(150)
+  ulp                  String?                @db.VarChar(100)
+  penyulang            String?                @db.VarChar(100)
+  wilayah_rayon        String?                @db.VarChar(100)
+  konstruksi           String?                @db.VarChar(20)
+  gardu_induk_trafo    String?                @db.VarChar(150)
+  latitude             Decimal?               @db.Decimal(10, 6)
+  longitude            Decimal?               @db.Decimal(10, 6)
+  google_maps_link     String?
+  merek_trafo          String?                @db.VarChar(100)
+  no_seri_trafo        String?                @db.VarChar(100)
+  tipe_trafo           String?                @db.VarChar(20)
+  tahun_pembuatan      String?                @db.VarChar(10)
+  kapasitas_kva        Decimal?               @db.Decimal(10, 2)
+  inom                 Decimal?               @db.Decimal(10, 2)
+  inominal_trfo        Decimal?               @db.Decimal(10, 2)
+  batas_overload_pct   Decimal?               @default(80) @db.Decimal(5, 2)
+  status_trafo         String?                @db.VarChar(10)
+  jumlah_jurusan       Int?                   @db.SmallInt
+  alamat               String?
+  tanggal_pasang       DateTime?              @db.Date
+  terakhir_mutasi      DateTime?              @db.Date
+  ket_mutasi           String?
+  jumlah_trafo         Int?                   @default(1) @db.SmallInt
+  tanggal_ukur_siang   DateTime?              @db.Date
+  tanggal_ukur_malam   DateTime?              @db.Date
+  catatan              String?
+  status_operasional   String?                @default("Belum Diukur") @db.VarChar(20)
+  sumber              String   @default("gardu") 
+  created_at           DateTime               @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime               @default(now()) @db.Timestamptz(6)
+  gardu_beban_jurusan  gardu_beban_jurusan[]
+  gardu_beban_tegangan gardu_beban_tegangan[]
+  pengukuran           pengukuran[]
+  pengukuran_malam     pengukuran_malam[]
+  pengukuran_siang     pengukuran_siang[]
+
+  @@index([penyulang], map: "idx_gardu_penyulang")
+  @@index([status_operasional], map: "idx_gardu_status")
+}
+
+model gardu_beban_jurusan {
+  id         BigInt        @id @default(autoincrement())
+  gardu_id   BigInt
+  periode    periode_beban
+  jurusan_ke Int           @db.SmallInt
+  arus_r     Decimal?      @default(0) @db.Decimal(8, 2)
+  arus_s     Decimal?      @default(0) @db.Decimal(8, 2)
+  arus_t     Decimal?      @default(0) @db.Decimal(8, 2)
+  arus_n     Decimal?      @default(0) @db.Decimal(8, 2)
+  gardu      gardu         @relation(fields: [gardu_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([gardu_id, periode, jurusan_ke])
+}
+
+model gardu_beban_tegangan {
+  id       BigInt        @id @default(autoincrement())
+  gardu_id BigInt
+  periode  periode_beban
+  rn       Decimal?      @default(0) @db.Decimal(6, 2)
+  rs       Decimal?      @default(0) @db.Decimal(6, 2)
+  sn       Decimal?      @default(0) @db.Decimal(6, 2)
+  st       Decimal?      @default(0) @db.Decimal(6, 2)
+  tn       Decimal?      @default(0) @db.Decimal(6, 2)
+  tr       Decimal?      @default(0) @db.Decimal(6, 2)
+  gardu    gardu         @relation(fields: [gardu_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([gardu_id, periode])
+}
+
+model gardu_lwl_rekap {
+  id                BigInt    @id @default(autoincrement())
+  tahun Int @default(2026) @db.SmallInt
+  nama              String    @db.VarChar(150)
+  uraian_nama_gardu String?   @db.VarChar(200)
+  jenis             String?   @db.VarChar(20)
+  alamat            String?
+  kab               String?   @db.VarChar(100)
+  kap               Decimal?  @db.Decimal(10, 2)
+  nomor             String?   @db.VarChar(50)
+  merk              String?   @db.VarChar(100)
+  thn_pembuatan     String?   @db.VarChar(10)
+  tanggal           DateTime? @db.Date
+  jam               DateTime? @db.Time(6)
+  penyulang         String?   @db.VarChar(100)
+  jml_gardu         Int?      @default(0)
+  jml_trafo         Int?      @default(0)
+  lbs_manual        Int?      @default(0)
+  lbs_motorized     Int?      @default(0)
+  recloser          Int?      @default(0)
+  fuse_cut_out      Int?      @default(0)
+  status_rekap      String?   @default("BELUM VERIFIKASI") @db.VarChar(30)
+}
+
+model gardu_rekap_konstruksi {
+  id          BigInt   @id @default(autoincrement())
+  tahun Int @default(2026) @db.SmallInt
+  gardu_induk String   @db.VarChar(150)
+  trafo       Int?     @default(0)
+  daya        Decimal? @default(0) @db.Decimal(10, 2)
+  penyulang   String?  @db.VarChar(100)
+  tembok      Int?     @default(0)
+  portal      Int?     @default(0)
+  cantol      Int?     @default(0)
+  kios        Int?     @default(0)
+  garkom      Int?     @default(0)
+  garpor      Int?     @default(0)
+}
+
+model kubikel_rekap {
+  id          BigInt   @id @default(autoincrement())
+  tahun       Int      @default(2026) @db.SmallInt
+  gardu_induk String   @db.VarChar(150)
+  trafo       Int?     @default(0)
+  daya        Decimal? @default(0) @db.Decimal(10, 2)
+  penyulang   String?  @db.VarChar(100)
+  im_lbs      Int?     @default(0)
+  cm_vt       Int?     @default(0)
+  pb          Int?     @default(0)
+  pgdb_dm1a   Int?     @default(0)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model pengukuran {
+  id           BigInt    @id @default(autoincrement())
+  gardu_id     BigInt?
+  no_gardu     String    @db.VarChar(50)
+  nama_gardu   String?   @db.VarChar(150)
+  penyulang    String?   @db.VarChar(100)
+  tanggal      DateTime  @db.Date
+  waktu        DateTime? @db.Time(6)
+  tegangan     Decimal?  @db.Decimal(6, 2)
+  arus_r       Decimal?  @db.Decimal(8, 2)
+  arus_s       Decimal?  @db.Decimal(8, 2)
+  arus_t       Decimal?  @db.Decimal(8, 2)
+  beban_kva    Decimal?  @db.Decimal(10, 2)
+  beban_persen Decimal?  @db.Decimal(5, 2)
+  status       String?   @db.VarChar(20)
+  petugas      String?   @db.VarChar(100)
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+ gardu        gardu?    @relation(fields: [gardu_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([status], map: "idx_pengukuran_status")
+  @@index([tanggal], map: "idx_pengukuran_tanggal")
+   @@index([gardu_id], map: "idx_pengukuran_gardu_id")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model pengukuran_bulanan {
+  id                BigInt @id @default(autoincrement())
+  tahun             Int    @db.SmallInt
+  bulan             Int    @db.SmallInt
+  jumlah_pengukuran Int    @default(0)
+
+  @@unique([tahun, bulan])
+}
+
+model pengukuran_malam {
+  id            BigInt    @id @default(autoincrement())
+  gardu_id      BigInt?
+  no_gardu      String    @db.VarChar(100)
+  tanggal       DateTime  @db.Date
+  jam           DateTime? @db.Time(6)
+  nama_petugas  String?   @db.VarChar(100)
+   alamat_gardu  String?  
+  antar_fasa_rs Decimal?  @db.Decimal(6, 2)
+  antar_fasa_rt Decimal?  @db.Decimal(6, 2)
+  antar_fasa_st Decimal?  @db.Decimal(6, 2)
+  fasa_tanah_rn Decimal?  @db.Decimal(6, 2)
+  fasa_tanah_sn Decimal?  @db.Decimal(6, 2)
+  fasa_tanah_tn Decimal?  @db.Decimal(6, 2)
+  beban_r       Decimal?  @default(0) @db.Decimal(8, 2)
+  beban_s       Decimal?  @default(0) @db.Decimal(8, 2)
+  beban_t       Decimal?  @default(0) @db.Decimal(8, 2)
+  beban_n       Decimal?  @default(0) @db.Decimal(8, 2)
+  nh_fuse_r     Decimal?  @default(0) @db.Decimal(6, 2)
+  nh_fuse_s     Decimal?  @default(0) @db.Decimal(6, 2)
+  nh_fuse_t     Decimal?  @default(0) @db.Decimal(6, 2)
+  created_at    DateTime  @default(now()) @db.Timestamptz(6)
+ gardu         gardu?    @relation(fields: [gardu_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([no_gardu], map: "idx_pengukuran_malam_gardu")
+  @@index([tanggal], map: "idx_pengukuran_malam_tanggal")
+   @@index([gardu_id], map: "idx_pengukuran_malam_gardu_id")
+}
+
+model pengukuran_siang {
+  id             BigInt    @id @default(autoincrement())
+  gardu_id       BigInt?
+  no_gardu       String    @db.VarChar(100)
+  tanggal        DateTime  @db.Date
+  jam            DateTime? @db.Time(6)
+  nama_petugas   String?   @db.VarChar(100)
+  tegangan_ff_rs Decimal?  @db.Decimal(6, 2)
+  tegangan_ff_rt Decimal?  @db.Decimal(6, 2)
+  tegangan_ff_st Decimal?  @db.Decimal(6, 2)
+  tegangan_ft_rn Decimal?  @db.Decimal(6, 2)
+  tegangan_ft_sn Decimal?  @db.Decimal(6, 2)
+  tegangan_ft_tn Decimal?  @db.Decimal(6, 2)
+  tap            Decimal?  @db.Decimal(5, 2)
+  tahanan_n      Decimal?  @db.Decimal(6, 2)
+  arus_ground    Decimal?  @db.Decimal(6, 2)
+  beban_r        Decimal?  @default(0) @db.Decimal(8, 2)
+  beban_s        Decimal?  @default(0) @db.Decimal(8, 2)
+  beban_t        Decimal?  @default(0) @db.Decimal(8, 2)
+  beban_n        Decimal?  @default(0) @db.Decimal(8, 2)
+  nh_fuse_r      Decimal?  @default(0) @db.Decimal(6, 2)
+  nh_fuse_s      Decimal?  @default(0) @db.Decimal(6, 2)
+  nh_fuse_t      Decimal?  @default(0) @db.Decimal(6, 2)
+  created_at     DateTime  @default(now()) @db.Timestamptz(6)
+  gardu gardu? @relation(fields: [gardu_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  @@index([no_gardu], map: "idx_pengukuran_siang_gardu")
+  @@index([tanggal], map: "idx_pengukuran_siang_tanggal")
+  @@index([gardu_id], map: "idx_pengukuran_siang_gardu_id")
+}
+model rekap_laporan_gabungan {
+  id          BigInt   @id @default(autoincrement())
+  tahun       Int      @default(2026) @db.SmallInt
+  gardu_induk String   @db.VarChar(150)
+  trafo       Int?     @default(0)
+  daya        Decimal? @default(0) @db.Decimal(10, 2)
+  penyulang   String?  @db.VarChar(100)
+
+  // JTM (KMS)
+  sktm  Decimal? @default(0) @db.Decimal(10, 3)
+  skutm Decimal? @default(0) @db.Decimal(10, 3)
+  sutm  Decimal? @default(0) @db.Decimal(10, 3)
+
+  // Gardu (Konstruksi)
+  tembok Int? @default(0)
+  garpor Int? @default(0)
+  portal Int? @default(0)
+  cantol Int? @default(0)
+
+  // Trafo (Kapasitas kVA)
+  kap25  Int? @default(0)
+  kap50  Int? @default(0)
+  kap100 Int? @default(0)
+  kap160 Int? @default(0)
+  kap200 Int? @default(0)
+  kap250 Int? @default(0)
+  kap315 Int? @default(0)
+  kap400 Int? @default(0)
+  kap500 Int? @default(0)
+  kap630 Int? @default(0)
+
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+}
+model rekap_semester_penyulang {
+  id           BigInt   @id @default(autoincrement())
+    tahun Int @default(2026) @db.SmallInt
+  penyulang    String   @db.VarChar(100)
+  jumlah_gardu Int?     @default(0)
+  siang_s1     Int?     @default(0)
+  siang_s2     Int?     @default(0)
+  malam_s1     Int?     @default(0)
+  malam_s2     Int?     @default(0)
+  created_at   DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model trafo_rekap_kapasitas {
+  id          BigInt   @id @default(autoincrement())
+  tahun       Int      @default(2026) @db.SmallInt
+  gardu_induk String   @db.VarChar(150)
+  trafo       Int?     @default(0)
+  daya        Decimal? @default(0) @db.Decimal(10, 2)
+  penyulang   String?  @db.VarChar(100)
+  kap25       Int?     @default(0)
+  kap50       Int?     @default(0)
+  kap100      Int?     @default(0)
+  kap160      Int?     @default(0)
+  kap200      Int?     @default(0)
+  kap250      Int?     @default(0)
+  kap315      Int?     @default(0)
+  kap400      Int?     @default(0)
+  kap500      Int?     @default(0)
+  kap630      Int?     @default(0)
+}
+enum periode_beban {
+  siang
+  malam
+}
+
+// === UPDATED: tambah field profile (Fase 7) ===
+model user {
+  id            BigInt    @id @default(autoincrement())
+  username      String    @unique @db.VarChar(50)
+  password_hash String
+  nama          String?   @db.VarChar(100)
+  email         String?   @db.VarChar(150)
+  no_telepon    String?   @db.VarChar(30)
+  nip           String?   @db.VarChar(50)
+  jabatan       String?   @db.VarChar(100)
+  role          role_user @default(PETUGAS)
+  created_at    DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime  @default(now()) @db.Timestamptz(6)
+}
+
+enum role_user {
+  ADMIN
+  PETUGAS
+  SUPERVISOR
+}

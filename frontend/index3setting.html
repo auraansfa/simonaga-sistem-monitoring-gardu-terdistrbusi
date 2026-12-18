@@ -1,0 +1,1689 @@
+<!doctype html>
+<html lang="id" class="h-full bg-blue-50 text-blue-950">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengaturan</title>
+    <link rel="icon" type="image/png" href="src/imgassets/img/pln-logo.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Inter", "sans-serif"] },
+            colors: {
+              pln: {
+                blue: "#005b82",
+                lightBlue: "#00a3e0",
+                navy: "#0b1d33",
+                yellow: "#ffe600",
+                red: "#e52521",
+                accent: "#00c2ff",
+                card: "#162238",
+                border: "#233656",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #eff6ff;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #93c5fd;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #60a5fa;
+      }
+      .tab-active {
+        background: linear-gradient(
+          90deg,
+          rgba(0, 163, 224, 0.18) 0%,
+          rgba(0, 163, 224, 0.04) 100%
+        );
+        border-left: 4px solid #0c4a6e;
+        color: #000 !important;
+      }
+    </style>
+  </head>
+  <body
+    class="h-full bg-blue-50 font-sans text-black antialiased overflow-x-hidden"
+  >
+    <div id="app" class="flex h-screen overflow-hidden">
+      <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-[#F8FAFC]">
+        <header
+          class="h-16 bg-[#0c4a6e] border-b border-blue-300 px-6 flex items-center justify-between z-20"
+        >
+          <div class="flex items-center space-x-4">
+            <a
+              href="index.html"
+              title="Kembali ke halaman utama"
+              class="flex items-center space-x-2 cursor-pointer hover:opacity-70 transition-opacity"
+            >
+              <i class="fa-solid fa-sliders text-black text-lg"></i>
+              <h1
+                class="text-lg font-bold text-black tracking-wide"
+                data-i18n="page_title"
+              >
+                Settings
+              </h1>
+            </a>
+          </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
+          <div
+            class="mb-6 bg-gradient-to-r from-white via-white to-cyan-50 p-6 rounded-xl border border-blue-200 relative overflow-hidden shadow-xl"
+          >
+            <div
+              class="absolute -right-6 -bottom-6 w-40 h-40 bg-cyan-500/5 rounded-full blur-2xl pointer-events-none"
+            ></div>
+            <div
+              class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10"
+            >
+              <div>
+                <div class="flex items-center space-x-3">
+                  <h2
+                    class="text-2xl font-extrabold text-black tracking-tight"
+                    data-i18n="settings_title"
+                  >
+                    Settings
+                  </h2>
+                  <span
+                    id="current-role-badge"
+                    class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-[#00c2ff]/20 text-black border border-[#00c2ff]/40"
+                    >Administrator</span
+                  >
+                </div>
+                <p
+                  class="text-sm text-black mt-1"
+                  data-i18n="settings_subtitle"
+                >
+                  Kelola akun, keamanan, sistem, aktivitas, dan preferensi
+                  aplikasi GARDU PLN Anda.
+                </p>
+              </div>
+              <div
+                class="bg-blue-50 border border-blue-200 px-4 py-2.5 rounded-lg flex items-center space-x-3"
+              >
+                <div
+                  class="w-8 h-8 rounded bg-cyan-100 border border-cyan-300 flex items-center justify-center text-black"
+                >
+                  <i class="fa-solid fa-building-flag"></i>
+                </div>
+                <div>
+                  <div
+                    class="text-[10px] text-black uppercase tracking-wider font-semibold"
+                    data-i18n="unit_label"
+                  >
+                    Unit Operasional
+                  </div>
+                  <div class="text-xs font-bold text-black">UP3 LW LIANG</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-3 space-y-1">
+              <div
+                class="bg-white border border-blue-200 rounded-xl p-2 space-y-1 shadow-lg sticky top-0"
+              >
+                <div
+                  class="px-3 py-2 text-[11px] font-bold text-black uppercase tracking-wider"
+                  data-i18n="tab_category_user"
+                >
+                  PENGATURAN USER
+                </div>
+
+                <button
+                  onclick="switchTab('profil')"
+                  id="tab-btn-profil"
+                  class="tab-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium text-black hover:bg-[#00aeef] hover:text-black transition-all text-left"
+                >
+                  <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-user-gear text-black w-5"></i>
+                    <span data-i18n="menu_profil">Profil</span>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-xs text-black"></i>
+                </button>
+
+                <button
+                  onclick="switchTab('manajemen-pengguna')"
+                  id="tab-btn-manajemen-pengguna"
+                  class="tab-nav-btn role-req-admin w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium text-black hover:bg-blue-100 hover:text-black transition-all text-left"
+                >
+                  <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-users-gear text-black w-5"></i>
+                    <span data-i18n="menu_users">Manajemen Pengguna</span>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-xs text-black"></i>
+                </button>
+
+                <button
+                  onclick="switchTab('keamanan')"
+                  id="tab-btn-keamanan"
+                  class="tab-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium text-black hover:bg-blue-100 hover:text-black transition-all text-left"
+                >
+                  <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-shield-halved text-black w-5"></i>
+                    <span data-i18n="menu_keamanan">Keamanan & Sesi</span>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-xs text-black"></i>
+                </button>
+
+                <div
+                  class="pt-3 px-3 py-2 text-[11px] font-bold text-black uppercase tracking-wider"
+                  data-i18n="tab_category_system"
+                >
+                  SISTEM & PREFERENSI
+                </div>
+
+                <button
+                  onclick="switchTab('pelacakan')"
+                  id="tab-btn-pelacakan"
+                  class="tab-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium text-black hover:bg-blue-100 hover:text-black transition-all text-left"
+                >
+                  <div class="flex items-center space-x-3">
+                    <i
+                      class="fa-solid fa-location-crosshairs text-black w-5"
+                    ></i>
+                    <span data-i18n="menu_pelacakan">Izin Pelacakan</span>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-xs text-black"></i>
+                </button>
+
+                <button
+                  onclick="switchTab('pengaturan-sistem')"
+                  id="tab-btn-pengaturan-sistem"
+                  class="tab-nav-btn role-req-admin role-req-supervisor w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium text-black hover:bg-blue-100 hover:text-black transition-all text-left"
+                >
+                  <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-building text-black w-5"></i>
+                    <span data-i18n="menu_sistem">Pengaturan Sistem</span>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-xs text-black"></i>
+                </button>
+
+                <button
+                  onclick="switchTab('audit-aktivitas')"
+                  id="tab-btn-audit-aktivitas"
+                  class="tab-nav-btn role-req-admin role-req-supervisor w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium text-black hover:bg-blue-100 hover:text-black transition-all text-left"
+                >
+                  <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-square-check text-black w-5"></i>
+                    <span data-i18n="menu_audit">Audit & Aktivitas</span>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-xs text-black"></i>
+                </button>
+
+                <button
+                  onclick="switchTab('tentang-sistem')"
+                  id="tab-btn-tentang-sistem"
+                  class="tab-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium text-black hover:bg-blue-100 hover:text-black transition-all text-left"
+                >
+                  <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-circle-info text-black w-5"></i>
+                    <span data-i18n="menu_tentang">Tentang Sistem</span>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-xs text-black"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-9 space-y-6">
+              <div
+                id="section-profil"
+                class="tab-panel bg-white border border-blue-200 rounded-xl p-6 shadow-xl space-y-6"
+              >
+                <div
+                  class="flex items-center justify-between border-b border-blue-200 pb-4"
+                >
+                  <div>
+                    <h3
+                      class="text-lg font-bold text-black flex items-center gap-2"
+                    >
+                      <i class="fa-solid fa-user-circle text-black"></i> Profil
+                      Saya
+                    </h3>
+                    <p class="text-xs text-black mt-0.5">
+                      Kelola informasi akun dan identitas pengguna Anda.
+                    </p>
+                  </div>
+                  <button
+                    onclick="openModal('modal-edit-profil')"
+                    class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-black rounded-lg text-xs font-bold transition-all flex items-center gap-2 shadow-lg shadow-cyan-600/20"
+                  >
+                    <i class="fa-solid fa-pen-to-square"></i> Edit Profile
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div
+                    class="bg-blue-50 p-6 rounded-xl border border-blue-200 flex flex-col items-center justify-center text-center space-y-3"
+                  >
+                    <div class="relative group">
+                      <img
+                        id="profile-card-img"
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80"
+                        alt="Profile"
+                        class="w-24 h-24 rounded-full border-2 border-cyan-500 object-cover shadow-xl"
+                      />
+                      <input
+                        type="file"
+                        id="profile-photo-input"
+                        accept="image/*"
+                        class="hidden"
+                        onchange="handlePhotoSelected(event)"
+                      />
+                      <button
+                        type="button"
+                        onclick="
+                          document.getElementById('profile-photo-input').click()
+                        "
+                        title="Ganti Foto Profil"
+                        class="absolute bottom-0 right-0 w-7 h-7 bg-white rounded-full border border-blue-300 flex items-center justify-center text-black text-xs shadow hover:bg-cyan-100 transition-colors cursor-pointer"
+                      >
+                        <i class="fa-solid fa-camera"></i>
+                      </button>
+                    </div>
+                    <div>
+                      <h4
+                        id="profile-card-fullname"
+                        class="text-base font-bold text-black"
+                      >
+                        Memuat...
+                      </h4>
+                      <span
+                        id="profile-card-username"
+                        class="text-xs text-black font-mono"
+                        >@...</span
+                      >
+                    </div>
+                    <div id="profile-card-role-badge">
+                      <span
+                        class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-100 text-black border border-cyan-300"
+                        >...</span
+                      >
+                    </div>
+                    <div
+                      class="w-full pt-3 border-t border-blue-200 text-left space-y-1.5 text-xs text-black"
+                    >
+                      <div class="flex justify-between">
+                        <span>NIP:</span
+                        ><span
+                          id="profile-card-nip"
+                          class="font-mono text-black"
+                          >-</span
+                        >
+                      </div>
+                      <div class="flex justify-between">
+                        <span>Unit:</span><span class="text-black">UP3 LW</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="md:col-span-2 bg-blue-50 p-6 rounded-xl border border-blue-200 space-y-4"
+                  >
+                    <h5
+                      class="text-xs font-bold text-black uppercase tracking-wider border-b border-blue-200 pb-2"
+                    >
+                      Informasi Akun
+                    </h5>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                      <div>
+                        <label class="text-black font-semibold block mb-1"
+                          >Nama Lengkap</label
+                        >
+                        <input
+                          type="text"
+                          id="profile-field-nama"
+                          readonly
+                          value=""
+                          class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-black font-medium focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label class="text-black font-semibold block mb-1"
+                          >Username</label
+                        >
+                        <input
+                          type="text"
+                          id="profile-field-username"
+                          readonly
+                          value=""
+                          class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-black font-mono focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label class="text-black font-semibold block mb-1"
+                          >Alamat Email</label
+                        >
+                        <input
+                          type="text"
+                          id="profile-field-email"
+                          readonly
+                          value=""
+                          class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-black font-medium focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label class="text-black font-semibold block mb-1"
+                          >Nomor Telepon / WA</label
+                        >
+                        <input
+                          type="text"
+                          id="profile-field-phone"
+                          readonly
+                          value=""
+                          class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-black font-medium focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label class="text-black font-semibold block mb-1"
+                          >Role Utama</label
+                        >
+                        <input
+                          type="text"
+                          id="profile-field-role"
+                          readonly
+                          value=""
+                          class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-black font-bold focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label class="text-black font-semibold block mb-1"
+                          >Jabatan Operasional</label
+                        >
+                        <input
+                          type="text"
+                          id="profile-field-jabatan"
+                          readonly
+                          value=""
+                          class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-black font-medium focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                    <div
+                      class="p-3 bg-blue-100 border border-blue-300 rounded-lg text-xs text-black flex items-start gap-2.5"
+                    >
+                      <i
+                        class="fa-solid fa-shield text-black text-sm mt-0.5"
+                      ></i>
+                      <div>
+                        <strong class="font-semibold block text-black"
+                          >Privasi Password & Akses</strong
+                        >
+                        Informasi kredensial keamanan disembunyikan. Untuk
+                        merubah password, silakan gunakan tab Keamanan.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                id="section-manajemen-pengguna"
+                class="tab-panel bg-white border border-blue-200 rounded-xl p-6 shadow-xl space-y-6 hidden"
+              >
+                <div
+                  class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-blue-200 pb-4"
+                >
+                  <div>
+                    <h3
+                      class="text-lg font-bold text-black flex items-center gap-2"
+                    >
+                      <i class="fa-solid fa-users text-black"></i> Manajemen
+                      Pengguna
+                    </h3>
+                    <p class="text-xs text-black mt-0.5">
+                      Kelola data pengguna, role, status keaktifan, dan
+                      kredensial sistem.
+                    </p>
+                  </div>
+                  <button
+                    onclick="openModal('modal-tambah-user')"
+                    class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-black rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20"
+                  >
+                    <i class="fa-solid fa-user-plus"></i> + Tambah Pengguna
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="relative">
+                    <i
+                      class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-black text-xs"
+                    ></i>
+                    <input
+                      type="text"
+                      id="user-search-input"
+                      onkeyup="filterUsersTable()"
+                      placeholder="Cari username atau nama..."
+                      class="w-full bg-blue-50 border border-blue-200 rounded-lg pl-9 pr-3 py-2 text-xs text-black focus:outline-none focus:border-cyan-500"
+                    />
+                  </div>
+                  <div>
+                    <select
+                      id="user-role-filter"
+                      onchange="filterUsersTable()"
+                      class="w-full bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-xs text-black focus:outline-none focus:border-cyan-500"
+                    >
+                      <option value="ALL">Semua Role</option>
+                      <option value="Admin">Admin</option>
+                      <option value="Supervisor">Supervisor</option>
+                      <option value="Petugas">Petugas</option>
+                    </select>
+                  </div>
+                  <div>
+                    <select
+                      id="user-status-filter"
+                      onchange="filterUsersTable()"
+                      class="w-full bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-xs text-black focus:outline-none focus:border-cyan-500"
+                    >
+                      <option value="ALL">Semua Status</option>
+                      <option value="Aktif">Aktif</option>
+                      <option value="Nonaktif">Nonaktif</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-blue-200">
+                  <table class="w-full text-left text-xs">
+                    <thead
+                      class="bg-blue-50 text-black uppercase tracking-wider font-semibold border-b border-blue-200"
+                    >
+                      <tr>
+                        <th class="p-3">Pengguna</th>
+                        <th class="p-3">Username</th>
+                        <th class="p-3">Role</th>
+                        <th class="p-3">Status</th>
+                        <th class="p-3">Last Login</th>
+                        <th class="p-3 text-right">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody
+                      id="users-table-body"
+                      class="divide-y divide-blue-200/60 bg-white/50"
+                    ></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div
+                id="section-keamanan"
+                class="tab-panel bg-white border border-blue-200 rounded-xl p-6 shadow-xl space-y-6 hidden"
+              >
+                <div class="border-b border-blue-200 pb-4">
+                  <h3
+                    class="text-lg font-bold text-black flex items-center gap-2"
+                  >
+                    <i class="fa-solid fa-lock text-black"></i> Keamanan & Sesi
+                    Login
+                  </h3>
+                  <p class="text-xs text-black mt-0.5">
+                    Kelola kata sandi akun, sesi terhubung, dan riwayat keamanan
+                    login.
+                  </p>
+                </div>
+
+                <div class="max-w-xl">
+                  <div
+                    class="bg-blue-50 p-5 rounded-xl border border-blue-200 space-y-4"
+                  >
+                    <h4
+                      class="text-sm font-bold text-black border-b border-blue-200 pb-2 flex items-center gap-2"
+                    >
+                      <i class="fa-solid fa-key text-black"></i> Ubah Password
+                    </h4>
+                    <form
+                      onsubmit="handlePasswordChange(event)"
+                      class="space-y-3"
+                    >
+                      <div>
+                        <label
+                          class="text-xs font-semibold text-black block mb-1"
+                          >Password Saat Ini</label
+                        >
+                        <input
+                          type="password"
+                          id="password-current-input"
+                          required
+                          placeholder="••••••••"
+                          class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-xs text-black focus:outline-none focus:border-cyan-500"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          class="text-xs font-semibold text-black block mb-1"
+                          >Password Baru</label
+                        >
+                        <input
+                          type="password"
+                          id="password-new-input"
+                          required
+                          minlength="6"
+                          placeholder="Minimal 6 Karakter"
+                          class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-xs text-black focus:outline-none focus:border-cyan-500"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          class="text-xs font-semibold text-black block mb-1"
+                          >Konfirmasi Password Baru</label
+                        >
+                        <input
+                          type="password"
+                          id="password-confirm-input"
+                          required
+                          minlength="6"
+                          placeholder="Ulangi Password Baru"
+                          class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-xs text-black focus:outline-none focus:border-cyan-500"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        id="password-submit-btn"
+                        class="w-full py-2 bg-cyan-600 hover:bg-cyan-500 text-black rounded-lg text-xs font-bold transition-all shadow-lg shadow-cyan-600/20"
+                      >
+                        Perbarui Password Akun
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                id="section-pelacakan"
+                class="tab-panel bg-white border border-blue-200 rounded-xl p-6 shadow-xl space-y-6 hidden"
+              >
+                <div class="border-b border-blue-200 pb-4">
+                  <h3
+                    class="text-lg font-bold text-black flex items-center gap-2"
+                  >
+                    <i class="fa-solid fa-location-crosshairs text-black"></i>
+                    Izin Pelacakan Lokasi (Geotagging)
+                  </h3>
+                  <p class="text-xs text-black mt-0.5">
+                    Kelola ijin lokasi presisi untuk validasi inspeksi gardu
+                    lapangan.
+                  </p>
+                </div>
+
+                <div
+                  class="bg-blue-50 p-6 rounded-xl border border-blue-200 space-y-6"
+                >
+                  <div
+                    class="flex items-center justify-between p-4 bg-white rounded-xl border border-blue-200"
+                  >
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2">
+                        <h4 class="text-sm font-bold text-black">
+                          Izinkan Pelacakan Lokasi GPS
+                        </h4>
+                        <span
+                          id="tracking-status-badge"
+                          class="px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-100 text-black border border-emerald-300"
+                          >Aktif</span
+                        >
+                      </div>
+                      <p class="text-xs text-black">
+                        Digunakan untuk melakukan verifikasi titik posisi gardu
+                        dan penugasan darurat petugas terdekat.
+                      </p>
+                    </div>
+                    <label
+                      class="relative inline-flex items-center cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        id="tracking-toggle"
+                        checked
+                        onchange="toggleTrackingStatus(this.checked)"
+                        class="sr-only peer"
+                      />
+                      <div
+                        class="w-11 h-6 bg-blue-100 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-600"
+                      ></div>
+                    </label>
+                  </div>
+
+                  <div
+                    class="p-4 bg-white/60 border border-blue-200 rounded-xl space-y-2 text-xs text-black"
+                  >
+                    <h5 class="font-bold text-black flex items-center gap-2">
+                      <i class="fa-solid fa-circle-info text-black"></i>
+                      Prinsip Keamanan & Privasi Lokasi PLN
+                    </h5>
+                    <ul class="list-disc list-inside space-y-1 text-black">
+                      <li>
+                        Lokasi GPS hanya dicatat saat Anda aktif membuka fitur
+                        Inspeksi dan Pengukuran Gardu.
+                      </li>
+                      <li>
+                        Data tidak pernah dibagikan ke pihak luar dan disimpan
+                        aman sesuai kebijakan keamanan standar enterprise PLN.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                id="section-pengaturan-sistem"
+                class="tab-panel bg-white border border-blue-200 rounded-xl p-6 shadow-xl space-y-6 hidden"
+              >
+                <div class="border-b border-blue-200 pb-4">
+                  <h3
+                    class="text-lg font-bold text-black flex items-center gap-2"
+                  >
+                    <i class="fa-solid fa-building-circle-check text-black"></i>
+                    Konfigurasi Unit Kerja Sistem
+                  </h3>
+                  <p class="text-xs text-black mt-0.5">
+                    Kelola identitas induk organisasi kelistrikan dan wilayah
+                    operasional.
+                  </p>
+                </div>
+
+                <form
+                  onsubmit="saveSystemConfig(event)"
+                  class="bg-blue-50 p-6 rounded-xl border border-blue-200 space-y-4"
+                >
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div>
+                      <label class="text-black font-semibold block mb-1"
+                        >Nama Unit Kerja</label
+                      >
+                      <input
+                        type="text"
+                        value="PT PLN (Persero) UP3 Lw"
+                        class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-black font-medium focus:outline-none focus:border-cyan-500"
+                      />
+                    </div>
+                    <div>
+                      <label class="text-black font-semibold block mb-1"
+                        >Kode Unit Kerja</label
+                      >
+                      <input
+                        type="text"
+                        value="UP3-CMP-5321"
+                        class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-black font-mono focus:outline-none focus:border-cyan-500"
+                      />
+                    </div>
+                    <div>
+                      <label class="text-black font-semibold block mb-1"
+                        >Provinsi Wilayah</label
+                      >
+                      <input
+                        type="text"
+                        value="Jawa Barat"
+                        class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-black font-medium focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label class="text-black font-semibold block mb-1"
+                        >Kabupaten / Kota</label
+                      >
+                      <input
+                        type="text"
+                        value="Bogor"
+                        class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-black font-medium focus:outline-none"
+                      />
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label class="text-black font-semibold block mb-1"
+                        >Alamat Kantor Unit</label
+                      >
+                      <input
+                        type="text"
+                        value="Jl. Raya Ciampea No. 45, Kecamatan Ciampea, Kabupaten Bogor, Jawa Barat"
+                        class="w-full bg-white border border-blue-200 rounded-lg px-3 py-2 text-black font-medium focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="px-5 py-2 bg-cyan-600 hover:bg-cyan-500 text-black rounded-lg text-xs font-bold transition-all shadow-lg shadow-cyan-600/20"
+                  >
+                    Simpan Pengaturan Unit
+                  </button>
+                </form>
+              </div>
+
+              <div
+                id="section-audit-aktivitas"
+                class="tab-panel bg-white border border-blue-200 rounded-xl p-6 shadow-xl space-y-6 hidden"
+              >
+                <div class="border-b border-blue-200 pb-4">
+                  <h3
+                    class="text-lg font-bold text-black flex items-center gap-2"
+                  >
+                    <i class="fa-solid fa-shield-cat text-black"></i> Audit &
+                    Aktivitas Log Sistem
+                  </h3>
+                  <p class="text-xs text-black mt-0.5">
+                    Pantau jejak aktivitas pengguna, riwayat login, dan
+                    perubahan konfigurasi sistem.
+                  </p>
+                </div>
+
+                <div class="space-y-3"></div>
+                <h4
+                  class="text-xs font-bold text-black uppercase tracking-wider"
+                >
+                  Tabel Activity Log
+                </h4>
+                <div class="overflow-x-auto rounded-xl border border-blue-200">
+                  <table class="w-full text-left text-xs">
+                    <thead
+                      class="bg-blue-50 text-black uppercase font-semibold border-b border-blue-200"
+                    >
+                      <tr>
+                        <th class="p-3">Waktu</th>
+                        <th class="p-3">User</th>
+                        <th class="p-3">Aktivitas</th>
+                        <th class="p-3">Modul</th>
+                        <th class="p-3">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-blue-200/60 bg-white/50">
+                      <tr>
+                        <td class="p-3 font-mono text-black">08:30 WIB</td>
+                        <td class="p-3 text-black font-medium">admin_master</td>
+                        <td class="p-3 text-black">Update User Privilege</td>
+                        <td class="p-3 text-black">User Management</td>
+                        <td class="p-3">
+                          <span
+                            class="px-2 py-0.5 text-[10px] bg-emerald-100 text-black border border-emerald-300 rounded font-bold"
+                            >Success</span
+                          >
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="p-3 font-mono text-black">09:10 WIB</td>
+                        <td class="p-3 text-black font-medium">petugas01</td>
+                        <td class="p-3 text-black">Update Gardu Status</td>
+                        <td class="p-3 text-black">Master Gardu</td>
+                        <td class="p-3">
+                          <span
+                            class="px-2 py-0.5 text-[10px] bg-emerald-100 text-black border border-emerald-300 rounded font-bold"
+                            >Success</span
+                          >
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="p-3 font-mono text-black">10:20 WIB</td>
+                        <td class="p-3 text-black font-medium">supervisor01</td>
+                        <td class="p-3 text-black">Export Laporan Bulanan</td>
+                        <td class="p-3 text-black">Laporan</td>
+                        <td class="p-3">
+                          <span
+                            class="px-2 py-0.5 text-[10px] bg-emerald-100 text-black border border-emerald-300 rounded font-bold"
+                            >Success</span
+                          >
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div
+                id="section-tentang-sistem"
+                class="tab-panel bg-white border border-blue-200 rounded-xl p-6 shadow-xl space-y-6 hidden"
+              >
+                <div class="border-b border-blue-200 pb-4">
+                  <h3
+                    class="text-lg font-bold text-black flex items-center gap-2"
+                  >
+                    <i class="fa-solid fa-circle-info text-black"></i> Tentang
+                    Sistem GARDU PLN
+                  </h3>
+                  <p class="text-xs text-black mt-0.5">
+                    Informasi aplikasi enterprise manajemen gardu distribusi
+                    kelistrikan.
+                  </p>
+                </div>
+
+                <div class="max-w-xl">
+                  <div
+                    class="bg-blue-50 p-6 rounded-xl border border-blue-200 space-y-4"
+                  >
+                    <div class="flex items-center space-x-3">
+                      <!-- Ganti nilai src di bawah ini dengan gambar yang kamu mau (nama file / URL) -->
+                      <div
+                        class="w-14 h-14 rounded-xl overflow-hidden bg-white border border-blue-200 shadow-lg flex items-center justify-center flex-shrink-0"
+                      >
+                        <img
+                          id="about-system-logo"
+                          src="src/imgassets/img/pln 2.webp"
+                          alt="Logo GARDU PLN"
+                          class="w-full h-full object-cover"
+                          onerror="
+                            this.style.display = 'none';
+                            this.nextElementSibling.style.display = 'flex';
+                          "
+                        />
+                        <div
+                          style="display: none"
+                          class="w-full h-full bg-gradient-to-br from-cyan-500 to-pln-blue items-center justify-center text-black font-bold text-2xl"
+                        >
+                          <i class="fa-solid fa-bolt"></i>
+                        </div>
+                      </div>
+                      <div>
+                        <h4 class="text-lg font-extrabold text-black">
+                          SIMONAGA
+                        </h4>
+                        <span class="text-xs text-black font-bold"></span>
+                      </div>
+                    </div>
+
+                    <div
+                      class="space-y-2 text-xs text-black border-t border-blue-200 pt-3"
+                    >
+                      <div class="flex justify-between">
+                        <span class="text-black">Developer:</span
+                        ><span class="font-semibold text-black"
+                          >Aura Nursyafa</span
+                        >
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-black">Lisensi Enterprise:</span
+                        ><span class="font-semibold text-black"
+                          >Active License #PLN-2026-X99</span
+                        >
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-black">Copyright:</span
+                        ><span class="font-semibold text-black"
+                          >© 2026 PT PLN (Persero)</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div
+      id="modal-edit-profil"
+      class="fixed inset-0 z-50 bg-blue-100 backdrop-blur-sm flex items-center justify-center hidden p-4"
+    >
+      <div
+        class="bg-white border border-blue-200 rounded-xl w-full max-w-md p-6 shadow-2xl space-y-4"
+      >
+        <div
+          class="flex items-center justify-between border-b border-blue-200 pb-3"
+        >
+          <h3 class="text-sm font-bold text-black flex items-center gap-2">
+            <i class="fa-solid fa-user-pen text-black"></i> Edit Informasi
+            Profil
+          </h3>
+          <button
+            onclick="closeModal('modal-edit-profil')"
+            class="text-black hover:text-black"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form onsubmit="saveProfileEdit(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="text-black font-semibold block mb-1"
+              >Nama Lengkap</label
+            >
+            <input
+              type="text"
+              id="edit-profile-name"
+              value=""
+              class="w-full bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-black focus:outline-none focus:border-cyan-500"
+            />
+          </div>
+          <div>
+            <label class="text-black font-semibold block mb-1">Email</label>
+            <input
+              type="email"
+              id="edit-profile-email"
+              value=""
+              class="w-full bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-black focus:outline-none focus:border-cyan-500"
+            />
+          </div>
+          <div>
+            <label class="text-black font-semibold block mb-1"
+              >Nomor Telepon</label
+            >
+            <input
+              type="text"
+              id="edit-profile-phone"
+              value=""
+              class="w-full bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-black focus:outline-none focus:border-cyan-500"
+            />
+          </div>
+          <div>
+            <label class="text-black font-semibold block mb-1">NIP</label>
+            <input
+              type="text"
+              id="edit-profile-nip"
+              value=""
+              class="w-full bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-black focus:outline-none focus:border-cyan-500"
+            />
+          </div>
+          <div>
+            <label class="text-black font-semibold block mb-1"
+              >Jabatan Operasional</label
+            >
+            <input
+              type="text"
+              id="edit-profile-jabatan"
+              value=""
+              class="w-full bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-black focus:outline-none focus:border-cyan-500"
+            />
+          </div>
+          <div class="flex justify-end space-x-2 pt-3">
+            <button
+              type="button"
+              onclick="closeModal('modal-edit-profil')"
+              class="px-4 py-2 bg-blue-100 hover:bg-blue-200 text-black rounded-lg font-bold"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              id="edit-profile-submit-btn"
+              class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-black rounded-lg font-bold shadow-lg shadow-cyan-600/20"
+            >
+              Simpan Profil
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="modal-tambah-user"
+      class="fixed inset-0 z-50 bg-blue-100 backdrop-blur-sm flex items-center justify-center hidden p-4"
+    >
+      <div
+        class="bg-white border border-blue-200 rounded-xl w-full max-w-lg p-6 shadow-2xl space-y-4"
+      >
+        <div
+          class="flex items-center justify-between border-b border-blue-200 pb-3"
+        >
+          <h3 class="text-sm font-bold text-black flex items-center gap-2">
+            <i class="fa-solid fa-user-plus text-black"></i>
+            <span id="user-modal-title">Tambah Pengguna Baru</span>
+          </h3>
+          <button
+            onclick="closeModal('modal-tambah-user')"
+            class="text-black hover:text-black"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form onsubmit="handleSaveUser(event)" class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-black font-semibold block mb-1"
+                >Username</label
+              >
+              <input
+                type="text"
+                id="user-input-username"
+                required
+                placeholder="petugas_002"
+                class="w-full bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-black focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+            <div>
+              <label class="text-black font-semibold block mb-1"
+                >Nama Lengkap</label
+              >
+              <input
+                type="text"
+                id="user-input-name"
+                required
+                placeholder="Budi Santoso"
+                class="w-full bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-black focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-black font-semibold block mb-1"
+                >Role Pengguna</label
+              >
+              <select
+                id="user-input-role"
+                class="w-full bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-black focus:outline-none focus:border-emerald-500"
+              >
+                <option value="ADMIN">Admin</option>
+                <option value="SUPERVISOR">Supervisor</option>
+                <option value="PETUGAS" selected>Petugas</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-black font-semibold block mb-1"
+                >Status Keaktifan</label
+              >
+              <select
+                id="user-input-status"
+                class="w-full bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-black focus:outline-none focus:border-emerald-500"
+              >
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="text-black font-semibold block mb-1"
+              >Password Default</label
+            >
+            <input
+              type="password"
+              id="user-input-password"
+              required
+              minlength="6"
+              placeholder="Minimal 6 karakter"
+              class="w-full bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-black focus:outline-none focus:border-emerald-500"
+            />
+          </div>
+          <div class="flex justify-end space-x-2 pt-3">
+            <button
+              type="button"
+              onclick="closeModal('modal-tambah-user')"
+              class="px-4 py-2 bg-blue-100 hover:bg-blue-200 text-black rounded-lg font-bold"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-black rounded-lg font-bold shadow-lg shadow-emerald-600/20"
+            >
+              Simpan User
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="modal-confirm"
+      class="fixed inset-0 z-50 bg-blue-100 backdrop-blur-sm flex items-center justify-center hidden p-4"
+    >
+      <div
+        class="bg-white border border-blue-200 rounded-xl w-full max-w-sm p-6 shadow-2xl text-center space-y-4"
+      >
+        <div
+          class="w-12 h-12 bg-yellow-100 text-black border border-yellow-300 rounded-full flex items-center justify-center mx-auto text-xl"
+        >
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div>
+          <h4 id="confirm-modal-title" class="text-base font-bold text-black">
+            Konfirmasi Tindakan
+          </h4>
+          <p id="confirm-modal-desc" class="text-xs text-black mt-1">
+            Apakah Anda yakin ingin melanjutkan tindakan ini?
+          </p>
+        </div>
+        <div class="flex justify-center space-x-2 pt-2">
+          <button
+            onclick="closeModal('modal-confirm')"
+            class="px-4 py-2 bg-blue-100 hover:bg-blue-200 text-black rounded-lg text-xs font-bold"
+          >
+            Batal
+          </button>
+          <button
+            id="confirm-modal-btn"
+            class="px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-black rounded-lg text-xs font-bold shadow-lg shadow-yellow-500/20"
+          >
+            Ya, Lanjutkan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="toast-container"
+      class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"
+    ></div>
+
+    <script>
+      // ====================================================================
+      // KONFIGURASI API — sesuaikan kalau backend-mu beda
+      // ====================================================================
+      const CONFIG = {
+        API_BASE: "/api", // ganti sesuai alamat backend-mu
+        TOKEN_KEY: "token", // key localStorage tempat JWT disimpan setelah login
+      };
+
+      // Helper fetch terpusat: otomatis nempelin Authorization header,
+      // parse JSON, dan lempar error yang gampang ditangkap di caller.
+      async function apiFetch(path, options = {}) {
+        const token = localStorage.getItem(CONFIG.TOKEN_KEY);
+
+        const res = await fetch(`${CONFIG.API_BASE}${path}`, {
+          ...options,
+          headers: {
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            ...(options.headers || {}),
+          },
+        });
+
+        let body = null;
+        try {
+          body = await res.json();
+        } catch (_) {
+          // response tanpa body (mis. DELETE 204)
+        }
+
+        if (!res.ok) {
+          const message =
+            (body && (body.message || body.error)) ||
+            `Request gagal (${res.status})`;
+          throw new Error(message);
+        }
+
+        return body;
+      }
+
+      // Data user diisi dari backend lewat loadUsers()
+      let usersData = [];
+
+      const DEFAULT_AVATAR =
+        "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80";
+
+      // Ubah "ADMIN" -> "Admin" supaya cocok dengan opsi filter
+      function normalizeRole(role) {
+        if (!role) return "";
+        return role.charAt(0).toUpperCase() + role.slice(1).toLowerCase();
+      }
+
+      async function loadUsers() {
+        try {
+          const res = await apiFetch("/auth/users", { method: "GET" });
+          usersData = (res.data || []).map((u) => ({
+            id: u.id,
+            name: u.nama || "",
+            username: u.username || "",
+            role: normalizeRole(u.role),
+            status: u.is_active === false ? "Nonaktif" : "Aktif",
+            lastLogin: u.last_login || "-",
+            img: u.foto || DEFAULT_AVATAR,
+          }));
+          renderUsersTable();
+        } catch (err) {
+          showToast(`Gagal memuat user: ${err.message}`, "error");
+        }
+      }
+
+      let currentSimulatedRole = "admin";
+      let activeTab = "profil";
+      let currentUser = null; // data user asli dari backend
+
+      const PHOTO_STORAGE_PREFIX = "profile_photo_";
+
+      function handlePhotoSelected(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+          showToast("File harus berupa gambar", "error");
+          return;
+        }
+        if (file.size > 2 * 1024 * 1024) {
+          showToast("Ukuran gambar maksimal 2MB", "error");
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const base64 = ev.target.result;
+          document.getElementById("profile-card-img").src = base64;
+
+          if (currentUser && currentUser.username) {
+            localStorage.setItem(
+              PHOTO_STORAGE_PREFIX + currentUser.username,
+              base64,
+            );
+          }
+          showToast("Foto profil berhasil diganti", "success");
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function loadSavedPhoto(username) {
+        const saved = localStorage.getItem(PHOTO_STORAGE_PREFIX + username);
+        if (saved) {
+          document.getElementById("profile-card-img").src = saved;
+        }
+      }
+
+      window.onload = function () {
+        renderUsersTable();
+        applyRoleRestrictions(currentSimulatedRole);
+        switchTab("profil");
+        loadUsers(); // ambil daftar user dari backend
+        loadProfile(); // ambil data user yang sedang login
+      };
+
+      // ====================================================================
+      // Load profil asli dari GET /auth/me
+      // ====================================================================
+      async function loadProfile() {
+        const token = localStorage.getItem(CONFIG.TOKEN_KEY);
+        if (!token) {
+          showToast(
+            "Belum login — data profil pakai tampilan simulasi.",
+            "info",
+          );
+          return;
+        }
+
+        try {
+          const res = await apiFetch("/auth/me", { method: "GET" });
+          currentUser = res.data;
+          renderProfile(currentUser);
+        } catch (err) {
+          showToast(`Gagal memuat profil: ${err.message}`, "error");
+        }
+      }
+
+      function renderProfile(user) {
+        if (!user) return;
+
+        loadSavedPhoto(user.username);
+
+        const roleLabelMap = {
+          ADMIN: "Administrator",
+          SUPERVISOR: "Supervisor",
+          PETUGAS: "Petugas Operasional",
+        };
+        const roleBadgeColorMap = {
+          ADMIN: "bg-purple-100 text-black border-purple-300",
+          SUPERVISOR: "bg-blue-100 text-black border-blue-300",
+          PETUGAS: "bg-amber-100 text-black border-amber-300",
+        };
+
+        // Kartu profil
+        document.getElementById("profile-card-fullname").innerText =
+          user.nama || "(Belum diisi)";
+        document.getElementById("profile-card-username").innerText =
+          "@" + user.username;
+        document.getElementById("profile-card-nip").innerText = user.nip || "-";
+        document.getElementById("profile-card-role-badge").innerHTML =
+          `<span class="px-3 py-1 rounded-full text-xs font-bold border ${roleBadgeColorMap[user.role] || "bg-cyan-100 text-black border-cyan-300"}">${user.role}</span>`;
+
+        // Grid Informasi Akun
+        document.getElementById("profile-field-nama").value = user.nama || "";
+        document.getElementById("profile-field-username").value =
+          user.username || "";
+        document.getElementById("profile-field-email").value = user.email || "";
+        document.getElementById("profile-field-phone").value =
+          user.no_telepon || "";
+        document.getElementById("profile-field-role").value = user.role || "";
+        document.getElementById("profile-field-jabatan").value =
+          user.jabatan || "";
+
+        // Header & badge role di atas
+        const roleBadge = document.getElementById("current-role-badge");
+        if (roleBadge)
+          roleBadge.innerText = roleLabelMap[user.role] || user.role;
+      }
+
+      function switchTab(tabId) {
+        activeTab = tabId;
+        document
+          .querySelectorAll(".tab-panel")
+          .forEach((panel) => panel.classList.add("hidden"));
+        document
+          .querySelectorAll(".tab-nav-btn")
+          .forEach((btn) => btn.classList.remove("tab-active"));
+        const targetPanel = document.getElementById(`section-${tabId}`);
+        if (targetPanel) targetPanel.classList.remove("hidden");
+        const targetBtn = document.getElementById(`tab-btn-${tabId}`);
+        if (targetBtn) targetBtn.classList.add("tab-active");
+      }
+
+      function applyRoleRestrictions(role) {
+        document.querySelectorAll(".tab-nav-btn").forEach((btn) => {
+          if (role === "admin") {
+            btn.style.display = "flex";
+          } else if (role === "supervisor") {
+            btn.style.display = btn.classList.contains("role-req-admin")
+              ? "none"
+              : "flex";
+          } else if (role === "petugas") {
+            btn.style.display =
+              btn.classList.contains("role-req-admin") ||
+              btn.classList.contains("role-req-supervisor")
+                ? "none"
+                : "flex";
+          }
+        });
+      }
+
+      function renderUsersTable() {
+        const tbody = document.getElementById("users-table-body");
+        const searchVal = document
+          .getElementById("user-search-input")
+          .value.toLowerCase();
+        const roleVal = document.getElementById("user-role-filter").value;
+        const statusVal = document.getElementById("user-status-filter").value;
+
+        tbody.innerHTML = "";
+
+        const filtered = usersData.filter((user) => {
+          const matchSearch =
+            user.name.toLowerCase().includes(searchVal) ||
+            user.username.toLowerCase().includes(searchVal);
+          const matchRole = roleVal === "ALL" || user.role === roleVal;
+          const matchStatus = statusVal === "ALL" || user.status === statusVal;
+          return matchSearch && matchRole && matchStatus;
+        });
+
+        filtered.forEach((user) => {
+          const roleBadgeClass = "bg-blue-50 text-black border-blue-200";
+          const statusBadgeClass = "bg-blue-50 text-black border-blue-200";
+
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-blue-100 transition-colors";
+          tr.innerHTML = `
+                <td class="p-3">
+                    <div class="flex items-center space-x-3">
+                        <img src="${user.img}" class="w-8 h-8 rounded-full object-cover border border-blue-300">
+                        <div>
+                            <div class="font-bold text-black">${user.name}</div>
+                        </div>
+                    </div>
+                </td>
+                <td class="p-3 font-mono text-black">${user.username}</td>
+                <td class="p-3">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${roleBadgeClass}">${user.role}</span>
+                </td>
+                <td class="p-3">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${statusBadgeClass}">${user.status}</span>
+                </td>
+                <td class="p-3 text-black text-[11px]">${user.lastLogin}</td>
+                <td class="p-3 text-right space-x-1">
+                    <button onclick="toggleUserStatus('${user.id}')" class="px-2 py-1 bg-blue-100 hover:bg-blue-200 text-black rounded text-[10px] font-bold" title="Ubah Status">
+                        ${user.status === "Aktif" ? '<i class="fa-solid fa-user-slash text-black"></i>' : '<i class="fa-solid fa-user-check text-black"></i>'}
+                    </button>
+                    <button onclick="confirmAction('Reset Password', 'Reset password pengguna ${user.username} ke default ()?', () => showToast('Password berhasil direset ke default', 'success'))" class="px-2 py-1 bg-blue-100 hover:bg-blue-200 text-black rounded text-[10px] font-bold" title="Reset Password">
+                        <i class="fa-solid fa-key"></i>
+                    </button>
+                    <button onclick="confirmAction('Hapus Pengguna', 'Hapus pengguna ${user.username} secara permanen? Tindakan ini tidak dapat dibatalkan.', () => deleteUser('${user.id}'))" class="px-2 py-1 bg-red-100 hover:bg-red-200 text-black border border-red-300 rounded text-[10px] font-bold" title="Hapus Pengguna">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </td>
+            `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function filterUsersTable() {
+        renderUsersTable();
+      }
+
+      // ====================================================================
+      // Ubah status user -> PUT /users/:id
+      // ====================================================================
+      async function toggleUserStatus(userId) {
+        const user = usersData.find((u) => String(u.id) === String(userId));
+        if (!user) return;
+        const newActive = user.status !== "Aktif";
+
+        try {
+          await apiFetch(`/auth/users/${userId}`, {
+            method: "PUT",
+            body: JSON.stringify({ is_active: newActive }),
+          });
+          await loadUsers();
+          showToast(
+            `Status user ${user.username} diubah menjadi ${newActive ? "Aktif" : "Nonaktif"}`,
+            "success",
+          );
+        } catch (err) {
+          showToast(`Gagal mengubah status: ${err.message}`, "error");
+        }
+      }
+
+      // ====================================================================
+      // Hapus user -> DELETE /users/:id
+      // ====================================================================
+      async function deleteUser(userId) {
+        const user = usersData.find((u) => String(u.id) === String(userId));
+        if (!user) return;
+
+        if (currentUser && currentUser.username === user.username) {
+          showToast("Tidak bisa menghapus akun yang sedang digunakan", "error");
+          return;
+        }
+
+        try {
+          await apiFetch(`/auth/users/${userId}`, { method: "DELETE" });
+          usersData = usersData.filter((u) => String(u.id) !== String(userId));
+          renderUsersTable();
+          showToast(`User ${user.username} berhasil dihapus`, "success");
+        } catch (err) {
+          showToast(`Gagal menghapus user: ${err.message}`, "error");
+        }
+      }
+
+      function toggleTrackingStatus(checked) {
+        const badge = document.getElementById("tracking-status-badge");
+        if (checked) {
+          badge.innerText = "Aktif";
+          badge.className =
+            "px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-100 text-black border border-emerald-300";
+          showToast("Izin pelacakan GPS diaktifkan", "success");
+        } else {
+          badge.innerText = "Nonaktif";
+          badge.className =
+            "px-2 py-0.5 text-[10px] font-bold rounded bg-blue-100 text-black border border-blue-300";
+          showToast("Izin pelacakan GPS dinonaktifkan", "info");
+        }
+      }
+
+      function openModal(id) {
+        // Pas buka modal Edit Profil, prefill dengan data user asli (kalau ada)
+        if (id === "modal-edit-profil" && currentUser) {
+          document.getElementById("edit-profile-name").value =
+            currentUser.nama || "";
+          document.getElementById("edit-profile-email").value =
+            currentUser.email || "";
+          document.getElementById("edit-profile-phone").value =
+            currentUser.no_telepon || "";
+          document.getElementById("edit-profile-nip").value =
+            currentUser.nip || "";
+          document.getElementById("edit-profile-jabatan").value =
+            currentUser.jabatan || "";
+        }
+        document.getElementById(id).classList.remove("hidden");
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.add("hidden");
+      }
+
+      function confirmAction(title, desc, onConfirm) {
+        document.getElementById("confirm-modal-title").innerText = title;
+        document.getElementById("confirm-modal-desc").innerText = desc;
+        const confirmBtn = document.getElementById("confirm-modal-btn");
+        confirmBtn.onclick = function () {
+          onConfirm();
+          closeModal("modal-confirm");
+        };
+        openModal("modal-confirm");
+      }
+
+      // ====================================================================
+      // Edit Profile -> PUT /auth/profile
+      // ====================================================================
+      async function saveProfileEdit(e) {
+        e.preventDefault();
+
+        const submitBtn = document.getElementById("edit-profile-submit-btn");
+        const originalLabel = submitBtn.innerText;
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Menyimpan...";
+
+        const payload = {
+          nama: document.getElementById("edit-profile-name").value.trim(),
+          email: document.getElementById("edit-profile-email").value.trim(),
+          no_telepon: document
+            .getElementById("edit-profile-phone")
+            .value.trim(),
+          nip: document.getElementById("edit-profile-nip").value.trim(),
+          jabatan: document.getElementById("edit-profile-jabatan").value.trim(),
+        };
+
+        try {
+          const res = await apiFetch("/auth/profile", {
+            method: "PUT",
+            body: JSON.stringify(payload),
+          });
+          currentUser = res.data;
+          renderProfile(currentUser);
+          closeModal("modal-edit-profil");
+          showToast("Informasi profil berhasil diperbarui", "success");
+        } catch (err) {
+          showToast(`Gagal menyimpan profil: ${err.message}`, "error");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerText = originalLabel;
+        }
+      }
+
+      // ====================================================================
+      // Ubah Password -> PUT /auth/change-password
+      // ====================================================================
+      async function handlePasswordChange(e) {
+        e.preventDefault();
+
+        const oldPassword = document.getElementById(
+          "password-current-input",
+        ).value;
+        const newPassword = document.getElementById("password-new-input").value;
+        const confirmPassword = document.getElementById(
+          "password-confirm-input",
+        ).value;
+
+        if (newPassword !== confirmPassword) {
+          showToast("Konfirmasi password baru tidak cocok", "error");
+          return;
+        }
+        if (newPassword.length < 6) {
+          showToast("Password baru minimal 6 karakter", "error");
+          return;
+        }
+
+        const submitBtn = document.getElementById("password-submit-btn");
+        const originalLabel = submitBtn.innerText;
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Memperbarui...";
+
+        try {
+          await apiFetch("/auth/change-password", {
+            method: "PUT",
+            body: JSON.stringify({ oldPassword, newPassword }),
+          });
+          showToast("Password akun berhasil diperbarui", "success");
+          e.target.reset();
+        } catch (err) {
+          // Pesan error dari backend (mis. "Password lama salah") langsung ditampilkan
+          showToast(`Gagal mengubah password: ${err.message}`, "error");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerText = originalLabel;
+        }
+      }
+
+      function saveSystemConfig(e) {
+        e.preventDefault();
+        showToast("Konfigurasi unit kerja PLN disimpan", "success");
+      }
+
+      function logoutAllDevices() {
+        showToast("Semua sesi lain telah ter-logout", "success");
+      }
+
+      // ====================================================================
+      // Tambah user -> POST /users
+      // ====================================================================
+      async function handleSaveUser(e) {
+        e.preventDefault();
+        const form = e.target;
+        const payload = {
+          username: document.getElementById("user-input-username").value.trim(),
+          nama: document.getElementById("user-input-name").value.trim(),
+          role: document.getElementById("user-input-role").value,
+          is_active:
+            document.getElementById("user-input-status").value === "Aktif",
+          password: document.getElementById("user-input-password").value,
+        };
+
+        try {
+          await apiFetch("/auth/users", {
+            method: "POST",
+            body: JSON.stringify(payload),
+          });
+          closeModal("modal-tambah-user");
+          showToast(`User ${payload.username} berhasil ditambahkan`, "success");
+          form.reset();
+          await loadUsers();
+        } catch (err) {
+          showToast(`Gagal menambah user: ${err.message}`, "error");
+        }
+      }
+
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toast-container");
+        const toast = document.createElement("div");
+
+        const color =
+          type === "success"
+            ? "bg-emerald-100 border-emerald-300 text-black"
+            : type === "error"
+              ? "bg-red-100 border-red-300 text-black"
+              : "bg-cyan-100 border-cyan-300 text-black";
+        const icon =
+          type === "success"
+            ? "fa-circle-check"
+            : type === "error"
+              ? "fa-circle-exclamation"
+              : "fa-circle-info";
+
+        toast.className = `pointer-events-auto flex items-center space-x-3 px-4 py-3 rounded-xl border ${color} shadow-2xl text-xs font-semibold animate-bounce`;
+        toast.innerHTML = `<i class="fa-solid ${icon} text-sm"></i> <span>${message}</span>`;
+
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.remove();
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

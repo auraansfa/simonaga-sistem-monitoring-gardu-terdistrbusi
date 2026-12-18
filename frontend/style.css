@@ -1,0 +1,37 @@
+/* Custom CSS Extensions */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+/* Print Stylesheet for Report PDF */
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+  aside,
+  header,
+  #toast-container,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .print-area {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

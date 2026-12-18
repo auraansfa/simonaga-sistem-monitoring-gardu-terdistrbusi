@@ -1,0 +1,24 @@
+{
+  "name": "simonaga",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+  "install:all": "npm install --prefix backend && npm install --prefix frontend",
+  "dev": "concurrently -n BE,FE -c blue,green \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\""
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/auraansfa/simonaga-pln-web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/auraansfa/simonaga-pln-web/issues"
+  },
+  "homepage": "https://github.com/auraansfa/simonaga-pln-web#readme",
+  "description": "",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

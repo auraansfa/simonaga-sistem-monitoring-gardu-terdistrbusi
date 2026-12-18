@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIMONAGA</title>
+    <link rel="icon" type="image/png" href="src/imgassets/img/pln-logo.png" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- XLSX Library (Excel Parser) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- React + ReactDOM + Babel -->
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.production.min.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-sans transition-colors duration-200"
+  >
+    <!-- Toast Notification Container -->
+    <div
+      id="toast-container"
+      class="fixed top-5 right-5 z-50 flex flex-col gap-2"
+    ></div>
+
+    <!-- Main Container -->
+    <div class="flex h-screen overflow-hidden relative">
+      <!-- OVERLAY (mobile only, shown when sidebar open) -->
+      <div
+        id="sidebar-overlay"
+        class="fixed inset-0 bg-black/50 z-30 hidden md:hidden"
+      ></div>
+
+      <!-- SIDEBAR NAVIGATION -->
+      <aside
+        id="sidebar"
+        class="fixed md:static inset-y-0 left-0 w-64 -translate-x-full md:translate-x-0 bg-sky-950 dark:bg-slate-950 text-white flex flex-col transition-transform duration-300 ease-in-out z-40 shadow-xl border-r border-sky-900 dark:border-slate-800"
+      >
+        <!-- Header Branding -->
+        <div
+          class="h-20 flex items-center justify-between px-4 border-b border-sky-800/60 dark:border-slate-800 bg-sky-900 dark:bg-slate-900 flex-shrink-0"
+        >
+          <div class="flex items-center gap-3 overflow-hidden">
+            <div>
+              <img
+                src="src/imgassets/img/pln-logo.png"
+                alt="Logo PLN"
+                class="h-10 w-auto object-contain"
+              />
+            </div>
+            <div class="sidebar-text leading-tight">
+              <h1 class="font-extrabold tracking-wide text-[#FFEE00]">
+                MASTER <span class="tracking-wide text-[#FFEE00]">PLN</span>
+              </h1>
+              <p
+                class="text-[11px] text-sky-300 font-medium uppercase tracking-wider"
+              >
+                Electricty Services
+              </p>
+            </div>
+          </div>
+          <!-- Close button: works both as desktop collapse & mobile close -->
+          <button
+            id="toggle-sidebar-btn"
+            class="p-1.5 rounded-md hover:bg-sky-800 text-sky-200 hover:text-white transition-colors"
+          >
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- User Active Persona Badge -->
+        <div
+          class="sidebar-text mx-3 my-3 p-2.5 rounded-xl bg-sky-900/60 dark:bg-slate-900/80 border border-sky-800/50 flex items-center gap-3"
+        >
+          <div
+            id="user-avatar"
+            class="w-8 h-8 rounded-full bg-yellow-400/20 border border-yellow-400/50 flex items-center justify-center text-yellow-400 font-bold text-xs flex-shrink-0"
+          >
+            ?
+          </div>
+          <div class="flex-1 min-w-0">
+            <p
+              id="user-name-display"
+              class="text-xs font-semibold text-white truncate"
+            >
+              Profil
+            </p>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span
+                class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+              ></span>
+              <span
+                id="user-role-badge"
+                class="text-[10px] text-sky-300 font-medium uppercase"
+                >-
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nav Links -->
+        <nav class="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
+          <button
+            data-tab="dashboard"
+            class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-gradient-to-r from-sky-600 to-sky-700 text-white shadow-md"
+          >
+            <i
+              data-lucide="home"
+              class="w-5 h-5 text-yellow-300 flex-shrink-0"
+            ></i>
+            <span class="sidebar-text truncate">Dashboard</span>
+          </button>
+          <button
+            data-tab="master"
+            class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-sky-200/80 hover:bg-sky-900/60 hover:text-white transition-all"
+          >
+            <i data-lucide="grid" class="w-5 h-5 flex-shrink-0"></i>
+            <span class="sidebar-text truncate">Info Gardu</span>
+          </button>
+          <button
+            data-tab="input"
+            class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-sky-200/80 hover:bg-sky-900/60 hover:text-white transition-all"
+          >
+            <i data-lucide="activity" class="w-5 h-5 flex-shrink-0"></i>
+            <span class="sidebar-text truncate flex-1 text-left"
+              >Master Gardu</span
+            >
+            <span
+              class="sidebar-text px-1.5 py-0.5 text-[10px] uppercase font-extrabold rounded-md bg-yellow-400 text-sky-950 flex-shrink-0"
+              >Form</span
+            >
+          </button>
+          <button
+            data-tab="laporan"
+            class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-sky-200/80 hover:bg-sky-900/60 hover:text-white transition-all"
+          >
+            <i data-lucide="file-text" class="w-5 h-5 flex-shrink-0"></i>
+            <span class="sidebar-text truncate">Rekap Pengkuran Gardu</span>
+          </button>
+        </nav>
+
+        <!-- Settings & Logout -->
+        <div
+          class="sidebar-text p-3 border-t border-sky-800/50 dark:border-slate-800 text-xs flex-shrink-0 space-y-2"
+        >
+          <button
+            id="settings-nav-btn"
+            class="w-full flex items-center gap-3 p-3 rounded-lg bg-sky-900/40 border border-sky-800/40 hover:bg-sky-800/60 transition-all duration-200 text-sky-100"
+          >
+            <div
+              class="w-8 h-8 flex items-center justify-center rounded-lg bg-sky-800/60 flex-shrink-0"
+            >
+              <i data-lucide="settings" class="w-4 h-4 text-yellow-400"></i>
+            </div>
+
+            <div class="flex-1 text-left min-w-0">
+              <p class="font-semibold text-white">Settings</p>
+              <p class="text-[11px] text-sky-300">Pengaturan sistem</p>
+            </div>
+
+            <i
+              data-lucide="chevron-right"
+              class="w-4 h-4 text-sky-400 flex-shrink-0"
+            ></i>
+          </button>
+
+          <button
+            id="logout-btn"
+            class="w-full flex items-center gap-3 p-3 rounded-lg bg-red-900/30 border border-red-800/40 hover:bg-red-800/50 transition-all duration-200 text-red-100"
+          >
+            <div
+              class="w-8 h-8 flex items-center justify-center rounded-lg bg-red-800/50 flex-shrink-0"
+            >
+              <i data-lucide="log-out" class="w-4 h-4 text-red-300"></i>
+            </div>
+
+            <div class="flex-1 text-left min-w-0">
+              <p class="font-semibold text-white">Logout</p>
+            </div>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN BODY CONTENT AREA -->
+      <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <!-- TOP NAVBAR -->
+        <header
+          class="h-16 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between px-3 sm:px-6 z-20 shadow-sm flex-shrink-0"
+        >
+          <div class="flex items-center gap-2 sm:gap-4 min-w-0">
+            <!-- Mobile hamburger: only visible below md breakpoint -->
+            <button
+              id="mobile-menu-btn"
+              class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 transition-colors flex-shrink-0"
+            >
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <h2
+              id="page-title"
+              class="text-base sm:text-lg font-bold text-slate-800 dark:text-white capitalize flex items-center gap-2 min-w-0 truncate"
+            >
+              <i
+                data-lucide="home"
+                class="w-5 h-5 text-sky-600 dark:text-sky-400 flex-shrink-0"
+              ></i>
+              <span class="truncate">Dashboard Monitoring Gardu</span>
+            </h2>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+            <!-- Dark Mode Toggle -->
+            <button
+              id="toggle-dark-btn"
+              class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 transition-colors flex-shrink-0"
+            >
+              <i data-lucide="moon" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- VIEW ROUTER CONTAINER -->
+        <main
+          id="main-content"
+          class="flex-1 overflow-y-auto p-3 sm:p-4 lg:p-6 bg-slate-50 dark:bg-slate-900"
+        >
+          <!-- Content injected dynamically via app.js -->
+        </main>
+      </div>
+    </div>
+
+    <!-- MODAL CONTAINER -->
+    <div id="modal-container"></div>
+
+    <!-- Responsive sidebar toggle logic -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebar-overlay");
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const toggleSidebarBtn = document.getElementById("toggle-sidebar-btn");
+
+        const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
+
+        function openSidebar() {
+          sidebar.classList.remove("-translate-x-full");
+          overlay.classList.remove("hidden");
+        }
+
+        function closeSidebar() {
+          sidebar.classList.add("-translate-x-full");
+          overlay.classList.add("hidden");
+        }
+
+        mobileMenuBtn?.addEventListener("click", openSidebar);
+        overlay?.addEventListener("click", closeSidebar);
+
+        toggleSidebarBtn?.addEventListener("click", () => {
+          if (isMobile()) {
+            closeSidebar();
+          }
+        });
+
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (isMobile()) closeSidebar();
+          });
+        });
+
+        window.addEventListener("resize", () => {
+          if (!isMobile()) {
+            overlay.classList.add("hidden");
+            sidebar.classList.remove("-translate-x-full");
+          } else {
+            sidebar.classList.add("-translate-x-full");
+          }
+        });
+
+        if (window.lucide) lucide.createIcons();
+      });
+    </script>
+
+    <!-- JavaScript Modules -->
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

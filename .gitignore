@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+dist/
+generated/
+backend/seed-admin.js
+backend/seed-users.js
+*.sql
+*.dump
+*.backup
